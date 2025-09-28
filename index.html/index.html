@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Ayşe & Sabri</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&family=Parisienne&display=swap" rel="stylesheet">
+  <style>
+    body {
+      text-align: center;
+      font-family: 'Roboto', sans-serif;
+      background: linear-gradient(135deg, #fff8e7, #ffe0b2);
+      height: 100vh;
+      overflow: hidden;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    #main {
+      width: 100%;
+    }
+
+    h1 {
+      font-family: 'Parisienne', cursive;
+      font-size: 4.5em;
+      color: #8b0000;
+      margin: 0;
+      text-shadow: 2px 2px 6px rgba(0,0,0,0.2);
+      letter-spacing: 2px;
+    }
+
+    .subtitle {
+      font-size: 1.6em;
+      color: #333;
+      margin-top: 10px;
+      position: relative;
+      display: inline-block;
+      padding-bottom: 8px;
+    }
+
+    .subtitle::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(to right, #ff7f7f, #ffd27f);
+      border-radius: 2px;
+      box-shadow: 0 0 8px rgba(255,150,150,0.7);
+    }
+
+    /* Kalp ve yazı */
+    .heart-container {
+      margin-top: 40px;
+    }
+
+    .heart-text {
+      font-size: 1.3em;
+      color: #555;
+      margin-bottom: 15px;
+      display: block;
+      font-weight: 500;
+    }
+
+    .heart {
+      font-size: 8em; /* büyütüldü */
+      color: #ff3366;
+      cursor: pointer;
+      transition: transform 0.3s ease, filter 0.3s ease;
+      animation: pulse 1.5s infinite;
+      text-shadow: 0 0 20px rgba(255,51,102,0.5);
+      display: inline-block;
+    }
+
+    .heart:hover {
+      transform: scale(1.2);
+      filter: brightness(1.3);
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.15); }
+      100% { transform: scale(1); }
+    }
+
+    #message {
+      display: none;
+      font-size: 2em;
+      color: #4b0082;
+      font-weight: bold;
+      animation: fadeIn 2s ease;
+      padding: 25px;
+      background: rgba(255,255,255,0.95);
+      width: 65%;
+      margin: auto;
+      border-radius: 15px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Arka plan süsleme */
+    .floating {
+      position: absolute;
+      bottom: -50px;
+      font-size: 2.5em;
+      color: rgba(255, 51, 102, 0.6);
+      animation: floatUp 8s infinite ease-in;
+      text-shadow: 0 0 15px rgba(255, 51, 102, 0.6);
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(-120vh); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="main">
+    <h1>Ayşe & Sabri</h1>
+    <div class="subtitle">Nişan Merasimimize Hoş Geldiniz</div>
+
+    <div class="heart-container">
+      <span class="heart-text">Bugün sizin için ayrılan Ayet, Hadis ve Söz için KALBE tıklayınız.</span>
+      <div class="heart" onclick="showMessage()">❤️</div>
+    </div>
+  </div>
+
+  <div id="message"></div>
+
+  <!-- Arka plan süslemeleri (çoğaltıldı) -->
+  <div class="floating" style="left:5%;">❤️</div>
+  <div class="floating" style="left:15%; animation-delay: 1s;">💖</div>
+  <div class="floating" style="left:25%; animation-delay: 2s;">💕</div>
+  <div class="floating" style="left:35%; animation-delay: 3s;">💘</div>
+  <div class="floating" style="left:45%; animation-delay: 4s;">💓</div>
+  <div class="floating" style="left:55%; animation-delay: 2.5s;">💞</div>
+  <div class="floating" style="left:65%; animation-delay: 1.5s;">❣️</div>
+  <div class="floating" style="left:75%; animation-delay: 3.5s;">💗</div>
+  <div class="floating" style="left:85%; animation-delay: 4.5s;">💟</div>
+  <div class="floating" style="left:95%; animation-delay: 5s;">💝</div>
+
+  <script>
+    const messages = [
+      "Allah sabredenlerle beraberdir. (Bakara 153)",
+      "Evli olan kimse, dininin yarısını korumuş olur. Kalan yarısı için de Allah’tan sakınsın. (Beyhakî, Şuabü’l-İman)",
+      "Eşlerin birbirine kızması normaldir, fakat hemen barışmak erdemdir.(Hz.Ömer r.a)", 
+      "Evlilikte huzur, iki tarafın da hakkına riayet etmesiyle mümkündür.(İmam Gazzali)",
+      "Kolaylaştırınız, zorlaştırmayınız. (Hadis-i Şerif)",
+      "O’nun varlığının delillerinden biri de, size kendilerinde huzur bulacağınız eşler yaratması, aranızda sevgi ve merhamet var etmesidir.” (Rum, 21)",
+      "“Ey insanlar! Sizi bir tek nefisten yaratan, ondan da eşini yaratan Rabbinizden sakının.” (Nisa, 1)",
+      "“Mü’minlerin iman bakımından en mükemmeli, ahlâkı en güzel olanıdır. Sizin en hayırlınız da kadınlarına en güzel davranandır.” (Tirmizî, Rada, 11)",
+      "“Kadın, Allah’ın bir emanetidir; emanete en güzel şekilde sahip çıkın.” (Hz. Ali ra.)",
+      "“Evlilik, iki kalbin aynı yolda yürümek için sözleşmesidir.” (Şeyh Said)",
+      "“Kadınlarınıza hayır tavsiye edin; çünkü onlar size Allah’ın emanetidir.” (Tirmizî, Rada, 11)",
+      "Bir kimse hanımına sevgisini söylediğinde, bu söz asla onun kalbinden silinmez.” (İbn Asakir)",
+      "“Gerçek aşk, eşinin kusurlarını örtmektir; tıpkı elbisenin bedeni örtmesi gibi.” (Mevlana)",
+      "“Kadın, erkeğin emaneti; erkek de kadının sığınağıdır.” (Hz. ALi r.a)",
+      " “Eşler birbirine sabır gösterirse yuva cennete döner.” (Şeyh Said)",
+      "“Kullarıma söyle! En güzel sözü söylesinler. Çünkü şeytan aralarını bozar.” (İsrâ, 53)",
+      "“Birbirinizin kusurlarını araştırmayın, birbirinizi gıybet etmeyin...” (Hucurât, 12)",
+      "“Sizden biri kendisi için istediğini, kardeşi için de istemedikçe gerçek iman etmiş olmaz.” (Buhârî, Îmân, 7)",
+      "“Kolaylaştırın, zorlaştırmayın; müjdeleyin, nefret ettirmeyin.” (Buhârî, İlim, 12)",
+      "“İnsan, sevdiğini söylediği kadar değil; sevdiğinin yükünü taşıdığı kadar insandır.” (şems i Tebrizi)",
+      "Sevgi cennetin kapısını açar; eşler arasında sevgi olursa yuva cennet olur. (Yunus Emre)",
+    ];
+
+    function showMessage() {
+      const randomIndex = Math.floor(Math.random() * messages.length);
+      document.getElementById("message").innerText = messages[randomIndex];
+
+      document.getElementById("main").style.display = "none";
+      document.getElementById("message").style.display = "block";
+    }
+  </script>
+
+</body>
+</html>
+
+
+
